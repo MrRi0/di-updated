@@ -1,10 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace TagsCloudVisualization.Models;
 
-namespace TagsCloudVisualization.Models
-{
-    public record WordFrequency(string Text, int Count);
-}
+public record WordFrequency(string Text, int Count);

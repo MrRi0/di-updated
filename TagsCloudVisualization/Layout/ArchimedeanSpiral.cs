@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
+using TagsCloudVisualization.Layout.Interfaces;
 
 namespace TagsCloudVisualization.Layout;
 
-public class ArchimedeanSpiral
+public class ArchimedeanSpiral : IRectanglePositionFinder
 {
-    private const double SEARCH_STEP_PIXELS = 1.0;
+    private const double SEARCH_STEP_PIXELS = 0.5;
     private const double MAX_ANGLE_STEP_RADIANS = Math.PI / 18;
 
     private readonly PointF spiralCenter;

@@ -1,18 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using TagsCloudVisualization.Words.Interfaces;
 using TagsCloudVisualization.Models;
-using TagsCloudVisualization.Words.Abstraction;
 
-namespace TagsCloudVisualization.Words
+namespace TagsCloudVisualization.Words;
+
+public sealed class FrequencyCounter
 {
-    public class FrequencyCounter
+    private readonly IWordParser parser;
+    private readonly IWordFilter filter;
+
+    public FrequencyCounter(IWordParser parser, IWordFilter filter)
     {
-        public IReadOnlyList<WordFrequency> Count(IWordParse source, IWordProcessor processor, IWordFilter filter)
-        {
-            throw new NotImplementedException();
-        }
+        this.parser = parser ?? throw new ArgumentNullException(nameof(parser));
+        this.filter = filter ?? throw new ArgumentNullException(nameof(filter));
+    }
+
+    public IReadOnlyList<WordFrequency> Count(string path)
+    {
+        var result = parser.Parse(path)
+            .Where(filter.IsKeep)
+            .GroupBy(word => word)
+            .Select(group => new WordFrequency(group.Key, group.Count()))
+            .OrderByDescending(frequency => frequency.Count)
+            .ToList();
+
+        return result;
     }
 }

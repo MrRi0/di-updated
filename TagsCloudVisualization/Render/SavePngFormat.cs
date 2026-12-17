@@ -1,22 +1,17 @@
 ﻿using SkiaSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TagsCloudVisualization.Render.Abstraction;
+using TagsCloudVisualization.Render.Interfaces;
 
-namespace TagsCloudVisualization.Render
+namespace TagsCloudVisualization.Render;
+
+public class SavePngFormat : IImageFormat
 {
-    public class SavePngFormat : IImageFormat
-    {
-        public string Name => "png";
-        public string Extension => ".png";
+    public string Name => "png";
+    public string Extension => ".png";
 
-        public void Save(SKBitmap bitmap, Stream stream)
-        {
-            throw new NotImplementedException();
-        }
+    public void Save(SKBitmap bitmap, Stream stream)
+    {
+        using var image = SKImage.FromBitmap(bitmap);
+        using var data = image.Encode(SKEncodedImageFormat.Png, quality: 100);
+        data.SaveTo(stream);
     }
 }
- 

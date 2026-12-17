@@ -1,35 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
+using TagsCloudVisualization.Layout.Interfaces;
 
 namespace TagsCloudVisualization.Layout;
 
 public class CircularCloudLayouter
 {
+    private readonly IRectanglePositionFinder positionFinder;
     private readonly RectangleGrid grid;
-    private readonly ArchimedeanSpiral archimedeanSpiral;
     private readonly List<Rectangle> rectangles = new();
 
     public Point Center { get; }
     public int Indent { get; }
     public IReadOnlyList<Rectangle> CloudRectangles { get; }
 
-    public CircularCloudLayouter(Point center, int indent = 0): this
-        (center, indent, new RectangleGrid(EstimateCellSize(indent)), new ArchimedeanSpiral(center))
+    public CircularCloudLayouter(Point center, int indent = 0)
+        : this(center, indent, new ArchimedeanSpiral(center), new RectangleGrid(EstimateCellSize(indent)))
     { }
 
-    public CircularCloudLayouter(Point center, int indent, RectangleGrid grid, ArchimedeanSpiral archimedeanSpiral)
+    public CircularCloudLayouter(Point center,
+        int indent,
+        IRectanglePositionFinder positionFinder,
+        RectangleGrid grid)
     {
         if (indent < 0)
-            throw new ArgumentOutOfRangeException(nameof(indent), indent, "Indent must be non-negative.");
+            throw new ArgumentOutOfRangeException(nameof(indent), indent, "Indent must be non-negative");
 
         Center = center;
         Indent = indent;
+        this.positionFinder = positionFinder ?? throw new ArgumentNullException(nameof(positionFinder));
         this.grid = grid ?? throw new ArgumentNullException(nameof(grid));
-        this.archimedeanSpiral = archimedeanSpiral ?? throw new ArgumentNullException(nameof(archimedeanSpiral));
         CloudRectangles = rectangles.AsReadOnly();
     }
 
@@ -37,7 +36,7 @@ public class CircularCloudLayouter
     {
         rectangleSize.EnsureValid();
 
-        var location = archimedeanSpiral.GetNextRectanglePosition(rectangleSize, grid);
+        var location = positionFinder.GetNextRectanglePosition(rectangleSize, grid);
         var rectangle = new Rectangle(location, rectangleSize);
 
         rectangles.Add(rectangle);

@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
-namespace TagsCloudVisualization.Models
-{
-    public record WordWithSize(string Text, int FontSize, Size PixelSize);
-}
+namespace TagsCloudVisualization.Models;
+
+public record WordWithSize(string Text, int FontSize, Size PixelSize);
