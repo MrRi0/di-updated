@@ -1,9 +1,9 @@
 ﻿using SkiaSharp;
 using TagsCloudVisualization.Render.Interfaces;
 
-namespace TagCloudVisualization.Render;
+namespace TagsCloudVisualization.Render;
 
-public sealed class RandomColorScheme : IColorScheme
+public class RandomColorScheme : IColorScheme
 {
     private readonly Random random;
 

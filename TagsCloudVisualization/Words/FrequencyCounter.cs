@@ -3,7 +3,7 @@ using TagsCloudVisualization.Models;
 
 namespace TagsCloudVisualization.Words;
 
-public sealed class FrequencyCounter
+public class FrequencyCounter
 {
     private readonly IWordParser parser;
     private readonly IWordFilter filter;

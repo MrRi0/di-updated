@@ -1,5 +1,4 @@
 ﻿using Autofac;
-using TagCloudVisualization.Render;
 using TagsCloudVisualization.Layout;
 using TagsCloudVisualization.Layout.Interfaces;
 using TagsCloudVisualization.Render;
